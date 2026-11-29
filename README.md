@@ -154,6 +154,18 @@ Com isso ligado, o jogo vê um controle de Xbox enquanto está aberto. O botão 
 launcher, e com o menu aberto o controle virtual fica parado. Ligue só nos jogos que precisam: num jogo que aceita
 os dois controles, o input chegaria em dobro. Ainda não há vibração.
 
+### Janela sem borda
+
+Jogos em tela cheia exclusiva minimizam quando o menu do PS abre por cima, e alguns perdem o modo de vídeo na
+volta. Jogos sem opção "sem borda" (borderless) própria podem rodar assim pelo launcher:
+
+1. Nas opções de vídeo do jogo, escolha **modo janela** (com a resolução do monitor, pra não ficar esticado).
+2. Nos detalhes do jogo (△), ligue **Janela sem borda**. Vale na hora se o jogo estiver aberto.
+
+O launcher tira a barra de título e a borda da janela do jogo e a estica pra cobrir o monitor; se o jogo recriar a
+janela (trocar resolução), ele refaz em até 2 segundos. Janelas pequenas (abaixo de 640×360, como telas de
+configuração) não são mexidas. Desligar deixa a janela como está até o jogo reabrir.
+
 ## 4. Problemas comuns
 
 | Sintoma | O que fazer |
