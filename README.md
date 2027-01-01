@@ -129,8 +129,8 @@ fica com os próprios dados.
 docker compose up -d --build
 ```
 
-Sem Docker, com o Node 22 instalado: `node server.mjs` (os dados ficam em `server/data`). O servidor usa a porta
-**7420**; libere-a no firewall dessa máquina para a rede local.
+Sem Docker, com o Node 22 instalado: `node server.mjs`, ou `pm2 start server.mjs --name game-launcher-sync` se você usa
+o PM2 (os dados ficam em `server/data`). O servidor usa a porta **7420**; libere-a no firewall dessa máquina para a rede local.
 
 **2. Em cada PC com o launcher**, **Configurações → Sincronização**:
 
