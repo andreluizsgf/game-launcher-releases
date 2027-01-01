@@ -9,6 +9,7 @@ Launcher estilo console (PS5) para Windows. Junta numa tela só os jogos da sua 
 - Repacks (setup.exe): instala e depois apaga o instalador
 - Overlay por cima do jogo (botão PS) pra voltar ao launcher ou fechar o jogo
 - Conquistas (via Achievement Watcher Next)
+- Sincronização opcional entre PCs (configurações, histórico e saves) por um servidor seu
 - Suspender, reiniciar e desligar o PC pelo controle
 - Atualiza sozinho
 
@@ -116,6 +117,53 @@ torrent baixa direto na subpasta de PS2 da pasta de ROMs. Quando o download term
 
 Instale o [Achievement Watcher Next](https://github.com/Shirowwww/Achievement-Watcher-Next) e deixe ele escanear seus jogos. O launcher lê o que ele encontrou e mostra **Conquistas · x/y** no detalhe do jogo. Nada a configurar.
 
+### Sincronizar com outro PC (opcional)
+
+Mantém iguais em todos os seus PCs as configurações, a lista de jogos, o tempo de jogo e os saves que você escolher.
+Precisa de um computador seu ligado em casa como servidor. Sem isso o launcher funciona normalmente, só que cada PC
+fica com os próprios dados.
+
+**1. No computador que vai ser o servidor**, copie a pasta [`server/`](https://github.com/andreluizsgf/game-launcher/tree/main/server) do repositório do launcher e, dentro dela:
+
+```bash
+docker compose up -d --build
+```
+
+Sem Docker, com o Node 22 instalado: `node server.mjs` (os dados ficam em `server/data`). O servidor usa a porta
+**7420**; libere-a no firewall dessa máquina para a rede local.
+
+**2. Em cada PC com o launcher**, **Configurações → Sincronização**:
+
+- **Endereço:** o IP do servidor, ex.: `192.168.0.10`.
+- **Senha:** no primeiro PC você cria uma (8 caracteres ou mais). Nos outros, use a mesma. Tudo é cifrado com ela
+  antes de sair do PC, então **não dá pra recuperar**: se esquecer, apague os dados do servidor e comece de novo (o que
+  está nos PCs continua lá).
+
+Conecte logo depois de ligar o servidor: o primeiro PC que conecta é quem define a senha.
+
+O que vai e o que fica:
+
+| Sincroniza | Fica em cada PC |
+|---|---|
+| Lista de jogos, fichas e tempo de jogo (soma dos PCs) | Jogos instalados e suas pastas |
+| Chaves do IGDB, da Steam e do Telegram; canais e mensagem | Login do Telegram e da Epic |
+| Bibliotecas Steam/Epic ligadas, pausar no menu do PS | Emuladores, qBittorrent, tela cheia, abrir com o Windows |
+| Controle de Xbox e janela sem borda de cada jogo | |
+
+**Saves** são ligados jogo a jogo: nos detalhes do jogo (△), **Compartilhar save** e escolha a pasta do save. Repita no
+outro PC, com a pasta de lá.
+
+- Ao abrir o jogo pelo launcher, o save mais novo é baixado; ao fechar, é enviado.
+- Se você jogou nos dois sem sincronizar, o launcher pede pra escolher um antes de abrir o jogo. O outro continua em
+  **Save compartilhado**, na lista de versões (as 10 últimas).
+- Escolha só a pasta do save daquele jogo: ela é **trocada inteira** quando um save é baixado. A anterior fica
+  guardada em `%APPDATA%\game-launcher\save-backups`.
+- Jogos da Steam e da Epic com save na nuvem não precisam disso. No PCSX2, o memory card guarda os saves de todos os
+  jogos: compartilhar um leva todos.
+
+Fora de casa, use uma VPN como o [Tailscale](https://tailscale.com) no servidor e nos PCs, com o endereço do Tailscale.
+Não abra a porta 7420 na internet.
+
 ### Abrir junto com o Windows
 
 **Abrir ao ligar o PC** → o launcher abre em tela cheia no login. **Tela cheia** liga/desliga a tela cheia normal.
@@ -178,4 +226,5 @@ configuração) não são mexidas. Desligar deixa a janela como está até o jog
 | "Instale o ViGEmBus…" ao abrir um jogo | O **Controle de Xbox** está ligado nesse jogo e o driver não foi encontrado: veja *Jogos que só aceitam controle de Xbox*. |
 | ROM não aparece | A subpasta precisa ter o nome do console (`ps2`, `snes`, `gba`…) e a extensão ser de ROM daquele console. |
 | Jogo da Steam/Epic não volta pro launcher ao fechar | Espere ~10 s; o app confere os processos a cada 5 s. |
+| "Servidor fora do ar" na sincronização | Confira se o servidor está ligado e se o firewall dele libera a porta 7420. O launcher continua funcionando e envia tudo quando ele voltar. |
 | Não aparece atualização | **Configurações → Versão → verificar agora** mostra o erro, se houver. |
